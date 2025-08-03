@@ -33,6 +33,9 @@ import ProductPage from "layouts/pages/product-page";
 import routes from "routes";
 import SignInPage from "layouts/pages/authentication/sign-in";
 import ProductDetailsPage from "pages/ProductDetails";
+// Add these imports at the top of App.js
+import AdminDashboard from "AdminDashboard";
+import ProtectedRoute from "ProtectedRoute";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -65,6 +68,15 @@ export default function App() {
         <Route path="/product-page" element={<ProductPage />} />
         <Route path="/product-details" element={<ProductDetailsPage />} />
         <Route path="/pages/authentication/sign-in" element={<SignInPage />} />
+          {/* --- ADD THIS NEW ROUTE --- */}
+    <Route
+      path="/admin/dashboard"
+      element={
+        <ProtectedRoute>
+          <AdminDashboard />
+        </ProtectedRoute>
+      }
+    />
         <Route path="*" element={<Navigate to="/presentation" />} />
         <Route path="/coming-soon" element={<CommingsoonPage />} />
       </Routes>
